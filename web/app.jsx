@@ -210,7 +210,7 @@ mount(
     eyebrow: 'Encrypted inbox',
     headline: '公开投递，私钥拆信',
     cta: '创建信箱',
-    duration: '00:45',
+    duration: '01:02',
     intro: ['分享信箱链接，收集加密反馈。', '只有私钥持有人能读到正文，发送地址公开。'],
     create: 'register',
     status: (r) => r.total + ' 封来信',

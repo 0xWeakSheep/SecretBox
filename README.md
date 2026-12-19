@@ -2,7 +2,9 @@
 
 投递记录可查，反馈正文由收件人持私钥在本机解密。信箱链接包含编号，私钥由浏览器生成并保存在本机。
 
-[新手指南](docs/guide.md) · [中文演示视频](docs/demo.mp4) · [讲解字幕](docs/demo.zh.srt) · [路演 PPT](docs/SecretBox.pptx)
+[新手指南](docs/guide.md) · [普通话演示 01:02](docs/demo.mp4) · [独立配音](docs/demo.zh.m4a) · [逐句字幕](docs/demo.zh.srt) · [路演 PPT](docs/SecretBox.pptx)
+
+点击首页的「中文演示」即可播放。MP4 已包含普通话合成配音和中文字幕，下载后可离线播放。
 
 ![加密意见箱的本地操作界面](docs/preview.png)
 

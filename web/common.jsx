@@ -9,7 +9,7 @@ import {
   IconPlus,
   IconChevronDown,
   IconCopy,
-  IconWallet,
+  IconShieldLock,
   IconRefresh,
   IconX,
   IconCircleCheck,
@@ -18,21 +18,14 @@ import {
   IconCube,
 } from '@tabler/icons-react'
 import { Scene } from './scene.jsx'
+import { Sample } from './sample.jsx'
 import './style.css'
 export const people = ['林舟', '小满', '阿岚']
 export const short = (x) => x.slice(0, 6) + '…' + x.slice(-4)
-export const fmtTime = (t) => new Date(+t * 1000).toLocaleString('zh-CN', { hour12: false })
-export const left = (s) =>
-  s > 86400
-    ? Math.floor(s / 86400) + ' 天 ' + Math.floor((s / 3600) % 24) + ' 小时'
-    : [Math.floor(s / 3600), Math.floor((s / 60) % 60), Math.floor(s % 60)]
-        .map((x) => String(x).padStart(2, '0'))
-        .join(' : ')
 export const form = (event) => {
   event.preventDefault()
   return Object.fromEntries(new FormData(event.currentTarget))
 }
-export const hex = (a) => '0x' + Array.from(a, (b) => b.toString(16).padStart(2, '0')).join('')
 export function Field({ label, children, tip, ...props }) {
   return (
     <label>
@@ -235,16 +228,13 @@ export function mount(cfg, Create, Detail) {
     const row = state.rows.find((r) => String(r.id) === screen),
       isList = screen === 'list'
     const props = { state, actor, now, api, user, run, go, write, row, busy }
-    const Logo = cfg.icon
     return (
       <div className={'app ' + (home ? 'home' : 'work') + (moving ? ' moving' : ' still')}>
         <Scene moving={moving} />
         <header>
           <nav>
             <button className="brand" aria-label={cfg.name + ' 首页'} onClick={() => go('home')}>
-              <i>
-                <Logo size={24} stroke={2.2} />
-              </i>
+              <img alt="" src="/mark.svg" width="35" height="35" />
               {cfg.name}
             </button>
             <div className="menu">
@@ -266,35 +256,36 @@ export function mount(cfg, Create, Detail) {
                 {cfg.list} {state.rows.length > 0 && <b>{state.rows.length}</b>}
               </button>
             </div>
-            <div className="grow" />
-            <button
-              className="guide"
-              aria-label="使用说明"
-              onClick={() => dialog.current.showModal()}
-            >
-              <IconHelpCircle size={18} />
-              使用说明
-            </button>
-            <div className="wallet">
-              <IconWallet size={18} />
-              <strong>{people[actor]}</strong>
-              <span>{Number(state.balance).toFixed(3)} ETH</span>
-              <IconChevronDown size={15} />
-              <select
-                aria-label="演示账户"
-                disabled={busy}
-                value={actor}
-                onChange={(e) => {
-                  const a = +e.target.value
-                  run(() => refresh(a), '已切换到' + people[a])
-                }}
+            <div className="account">
+              <button
+                className="guide"
+                aria-label="使用说明"
+                onClick={() => dialog.current.showModal()}
               >
-                {people.map((p, i) => (
-                  <option key={p} value={i}>
-                    {p} · {short(state.accounts[i])}
-                  </option>
-                ))}
-              </select>
+                <IconHelpCircle size={18} />
+                使用说明
+              </button>
+              <div className="wallet">
+                <i className={'avatar actor' + actor} aria-hidden="true" />
+                <strong>{people[actor]}</strong>
+                <span>{short(user)}</span>
+                <IconChevronDown size={15} />
+                <select
+                  aria-label="演示账户"
+                  disabled={busy}
+                  value={actor}
+                  onChange={(e) => {
+                    const a = +e.target.value
+                    run(() => refresh(a), '已切换到' + people[a])
+                  }}
+                >
+                  {people.map((p, i) => (
+                    <option key={p} value={i}>
+                      {p} · {short(state.accounts[i])}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
           </nav>
         </header>
@@ -303,18 +294,19 @@ export function mount(cfg, Create, Detail) {
           <main className="hero">
             <div className="caption">
               <div className="kicker">
-                <i />
+                <IconShieldLock size={18} stroke={1.6} />
                 {cfg.eyebrow}
+                <i />
               </div>
               <h1>
-                <span>
-                  <strong>{cfg.lines[0]}</strong>
-                </span>
-                <span>
-                  <strong>{cfg.lines[1]}</strong>
-                </span>
+                Secret<em>Box</em>
               </h1>
-              <p>{cfg.intro}</p>
+              <h2>{cfg.headline}</h2>
+              <p>
+                {cfg.intro[0]}
+                <br />
+                {cfg.intro[1]}
+              </p>
               <div className="actions">
                 <button className="start" onClick={() => go('new')}>
                   {cfg.cta}
@@ -329,6 +321,7 @@ export function mount(cfg, Create, Detail) {
               </div>
               {error && <p role="alert">{error}</p>}
             </div>
+            <Sample />
           </main>
         ) : (
           <main className="workspace">
@@ -338,7 +331,7 @@ export function mount(cfg, Create, Detail) {
                   {screen === 'new'
                     ? cfg.sub
                     : isList
-                      ? state.rows.length + ' 条记录'
+                      ? state.rows.length + ' 个信箱'
                       : '#' + String(screen).padStart(3, '0')}
                 </span>
                 {row ? (
@@ -380,7 +373,7 @@ export function mount(cfg, Create, Detail) {
                     {!state.rows.length ? (
                       <div className="empty">
                         <IconListDetails size={38} stroke={1.2} />
-                        {isList ? '这里还没有记录。' : '未找到这条记录。'}
+                        {isList ? '还没有信箱，先创建一个吧。' : '找不到这个信箱。'}
                         <button onClick={() => go('new')}>
                           {cfg.nav} <IconArrowRight size={16} />
                         </button>
@@ -461,6 +454,7 @@ export function mount(cfg, Create, Detail) {
           <Info
             items={[
               ['当前地址', <Copy value={user} />],
+              ['测试余额', Number(state.balance).toFixed(3) + ' ETH'],
               ['合约地址', <Copy value={state.address} />],
               ['最近读取的区块', state.block],
             ]}

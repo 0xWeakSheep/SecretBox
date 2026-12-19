@@ -1,42 +1,61 @@
-// Thin, projected wavefronts and bubbles catch the light beneath the glass.
+// All paths use the original 1672 × 941 artwork coordinates.
+const seams = [
+  [930, 382, 1113, 484],
+  [1516, 269, 1205, 479],
+]
+const edges = [
+  [923, 332],
+  [1546, 199],
+  [1514, 625],
+  [859, 678],
+  [1191, 449],
+  [1119, 514],
+]
 export function ambience({ c, t, dots, px, py, cursor, glow, tau }) {
-  for (let i = 0; i < 4; i++) {
-    const f = (t * 0.155 + i / 4) % 1
-    c.strokeStyle = 'rgba(255,255,255,' + Math.sin(f * Math.PI) * 0.86 + ')'
-    c.lineWidth = 2
+  c.globalCompositeOperation = 'lighter'
+  // Follow the blue fibre behind the envelope, then fade out at the water.
+  for (const [a, b, d, k] of dots) {
+    const f = (b + t * (0.023 + 0.025 * d)) % 1
+    const x = 770 + (f - 0.35) ** 2 * 2260 + (a - 0.5) * (68 + 190 * k) + px * k * 42
+    const y = 752 - f * 766 + 22 * Math.sin(t * 0.6 + a * 20) + py * d * 24
+    c.globalAlpha = Math.max(0, Math.sin(f * Math.PI) * (0.56 + 0.44 * Math.sin(a * 85 + t * 1.8)))
+    c.fillStyle = '#9acbff'
     c.beginPath()
-    c.ellipse(1110, 757, f * 492 + 10, f * 84 + 2, -0.06, 0, tau)
+    c.arc(x, y, 0.5 + 1.25 * d, 0, tau)
+    c.fill()
+    if (d > 0.7) glow(x, y, 7, '#2277fc77')
+  }
+  // Light collects at the clasp and disperses as soft horizontal caustics.
+  const phase = t % 5
+  if (phase < 2.6) {
+    const u = phase / 2.6
+    c.globalAlpha = Math.sin(u * Math.PI) * 0.85
+    for (const [x, y, endX, endY] of seams) {
+      const sx = x + (endX - x) * u,
+        sy = y + (endY - y) * u
+      c.save()
+      c.translate(sx, sy)
+      c.rotate(Math.atan2(endY - y, endX - x))
+      glow(0, 0, 92, '#3497ff77', 0.22)
+      glow(0, 0, 48, '#f2faffdc', 0.09)
+      c.restore()
+    }
+  }
+  for (let i = 0; i < 3; i++) {
+    const u = (t * 0.18 + i / 3) % 1
+    c.globalAlpha = Math.sin(u * Math.PI) * 0.42
+    c.strokeStyle = '#89bcff'
+    c.lineWidth = 1.3
+    c.beginPath()
+    c.ellipse(1102, 743, 95 + 441 * u, 6 + 52 * u * u, -0.012, 0, tau)
     c.stroke()
   }
-  for (const [a, b, d, k] of dots.slice(0, 19)) {
-    const x = 550 + a * 1100 + 45 * Math.sin(t * 0.35 + k * 20) + px * d * 106
-    const y = 960 - ((b * 1020 + t * (10 + 20 * k)) % 1020) + py * 70 * b
-    const r = 3 + d * d * 16
-    const glass = c.createRadialGradient(x - r * 0.3, y - r * 0.5, 0, x, y, r)
-    glass.addColorStop(0, '#ffffffd4')
-    glass.addColorStop(0.26, '#ffffff25')
-    glass.addColorStop(0.75, '#b0f3ec10')
-    glass.addColorStop(0.9, '#1b625b40')
-    glass.addColorStop(1, '#ffffffca')
-    c.fillStyle = glass
-    c.beginPath()
-    c.arc(x, y, r, 0, tau)
-    c.fill()
-  }
-  c.globalCompositeOperation = 'lighter'
-  for (const [x, y] of [
-    [941, 306],
-    [1148, 507],
-    [1510, 345],
-    [1100, 621],
-    [904, 610],
-    [1052, 205],
-  ]) {
-    c.globalAlpha = Math.max(0, Math.cos(t * 1.7 + x)) ** 12
-    glow(x, y, 29, '#fff', 0.08)
-    glow(x, y, 2.5, '#fff', 10)
-    glow(x, y, 10, '#fff')
+  for (const [x, y] of edges) {
+    c.globalAlpha = Math.max(0, Math.cos(t * 1.39 + x)) ** 16 * 0.8
+    glow(x, y, 31, '#d6edff', 0.065)
+    glow(x, y, 2.4, '#bfdcff', 8)
+    glow(x, y, 10, '#95c2ff')
   }
   c.globalAlpha = 1
-  glow(cursor.x, cursor.y, 223, '#dcfff950')
+  glow(cursor.x, cursor.y, 195, '#3878ff34')
 }

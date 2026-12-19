@@ -1,7 +1,16 @@
 import { useState } from 'react'
-import { IconMail, IconKey, IconSend, IconDownload } from '@tabler/icons-react'
+import {
+  IconKey,
+  IconSend,
+  IconDownload,
+  IconUpload,
+  IconLockOpen,
+  IconLock,
+  IconMailOpened,
+  IconPencil,
+} from '@tabler/icons-react'
 import sodium from 'libsodium-wrappers'
-import { mount, Field, Action, Info, Copy, form, download } from './common'
+import { mount, Field, Action, Copy, form, download } from './common'
 import './theme.css'
 const storage = (pub) => 'inbox:' + pub
 const raw = (x) => sodium.from_hex(x.slice(2))
@@ -46,6 +55,7 @@ function Detail({ row: r, run, write, user }) {
     [opened, show] = useState({}),
     [secret, setSecret] = useState(() => localStorage.getItem(storage(r.pubkey)))
   const [msg, type] = useState('')
+  const revealed = Object.keys(opened).length > 0
   const unlock = async () => {
     await sodium.ready
     if (!secret) throw Error('此浏览器没有私钥，请先导入备份。')
@@ -68,11 +78,17 @@ function Detail({ row: r, run, write, user }) {
         收件公钥 <Copy value={r.pubkey} />
       </div>
       <div className="switch">
-        <button aria-pressed={!reading} onClick={() => setRead(false)}>
-          写反馈
+        <button
+          aria-pressed={!reading}
+          onClick={() => {
+            show({})
+            setRead(false)
+          }}
+        >
+          <IconPencil size={17} /> 写反馈
         </button>
         <button aria-pressed={reading} onClick={() => setRead(true)}>
-          收件箱 · {r.total}
+          <IconMailOpened size={17} /> 收件箱 · {r.total}
         </button>
       </div>
       {reading ? (
@@ -89,7 +105,7 @@ function Detail({ row: r, run, write, user }) {
                 </button>
               )}
               <label className="text file">
-                导入私钥
+                <IconUpload size={16} /> 导入私钥
                 <input
                   aria-label="选择密钥文件"
                   type="file"
@@ -120,17 +136,28 @@ function Detail({ row: r, run, write, user }) {
           {r.letters.length > 0 ? (
             <>
               {mine ? (
-                <button className="primary" onClick={() => run(unlock)}>
-                  在本机解密
+                <button className="primary" onClick={() => (revealed ? show({}) : run(unlock))}>
+                  {revealed ? (
+                    <>
+                      <IconLock size={18} /> 隐藏正文
+                    </>
+                  ) : (
+                    <>
+                      <IconLockOpen size={18} /> 在本机解密
+                    </>
+                  )}
                 </button>
               ) : (
                 <p className="hint">仅展示链上密文。收件人使用私钥才能读取正文。</p>
               )}
               <div className="letters">
                 {r.letters.map((v, i) => (
-                  <div className="panel" key={i}>
+                  <div className={opened[v] ? 'panel letter' : 'panel cipher'} key={i}>
                     <div className="row">
-                      <small>来信 #{r.letters.length - i}</small>
+                      <small>
+                        {opened[v] ? <IconMailOpened size={15} /> : <IconLock size={15} />} 来信 #
+                        {r.letters.length - i}
+                      </small>
                       <Copy value={v}>复制密文</Copy>
                     </div>
                     <p>{opened[v] || v.slice(0, 62) + '…'}</p>
@@ -139,7 +166,7 @@ function Detail({ row: r, run, write, user }) {
               </div>
             </>
           ) : (
-            <p className="panel">还没有来信。复制链接或切换到另一个账户试投一封。</p>
+            <p className="panel">还没有来信。复制链接分享给写信人，或切换账户试投一封。</p>
           )}
           {mine && <p className="hint">备份文件含明文私钥，请单独妥善保管。演示账户共用浏览器。</p>}
         </>
@@ -177,15 +204,14 @@ function Detail({ row: r, run, write, user }) {
 mount(
   {
     name: 'SecretBox',
-    icon: IconMail,
     nav: '创建信箱',
     list: '信箱目录',
     sub: '收件设置',
     eyebrow: 'Encrypted inbox',
-    lines: ['公开投递', '私密阅读'],
+    headline: '公开投递，私钥拆信',
     cta: '创建信箱',
     duration: '00:45',
-    intro: '分享信箱链接，收取加密反馈。只有掌握私钥的人能读到正文，交易地址仍然公开。',
+    intro: ['分享信箱链接，收集加密反馈。', '只有私钥持有人能读到正文，发送地址公开。'],
     create: 'register',
     status: (r) => r.total + ' 封来信',
     help: [

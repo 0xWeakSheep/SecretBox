@@ -40,6 +40,8 @@ test(
     for (const [file, type] of Object.entries({
       'scene.webp': 'image/webp',
       'display.woff2': 'font/woff2',
+      'italic.woff2': 'font/woff2',
+      'song.woff2': 'font/woff2',
       'latin.woff2': 'font/woff2',
       'mark.svg': 'image/svg+xml',
     })) {

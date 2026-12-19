@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:04,583
+Want to share feedback without posting it in the group chat?
+
+2
+00:00:04,583 --> 00:00:08,917
+Click the keyhole to read the sample message.
+
+3
+00:00:08,917 --> 00:00:13,208
+Let’s create an encrypted inbox for the weekend workshop.
+
+4
+00:00:13,208 --> 00:00:17,125
+Click Create and the browser generates a pair of keys.
+
+5
+00:00:17,125 --> 00:00:21,458
+Back up the private key. You’ll need it to read mail on another device.
+
+6
+00:00:21,458 --> 00:00:25,500
+All you need to share is the inbox link.
+
+7
+00:00:25,500 --> 00:00:29,042
+Switch to Xiaoman’s account to write a suggestion.
+
+8
+00:00:29,042 --> 00:00:33,875
+Could we shorten the intro? I’d like ten more minutes to code.
+
+9
+00:00:33,875 --> 00:00:38,208
+The browser encrypts the message with the recipient’s public key.
+
+10
+00:00:38,208 --> 00:00:42,750
+Delivery is public on the chain. The message appears as ciphertext.
+
+11
+00:00:42,750 --> 00:00:47,333
+On a new device, the organizer first imports the key backup.
+
+12
+00:00:47,333 --> 00:00:51,292
+Click Decrypt locally to read Xiaoman’s suggestion.
+
+13
+00:00:51,292 --> 00:00:55,667
+Hide the message to show just the ciphertext again.
+
+14
+00:00:55,667 --> 00:01:01,833
+The contents are private. The sender’s address remains public.

@@ -1,17 +1,52 @@
 :root {
-  --page: #f3f6f2;
-  --ink: #183f37;
-  --muted: #57716b;
-  --line: #d7e3dc;
-  --wash: #ebf4ee;
-  --field: #fcfdfa;
-  --accent: #116657;
-  --button: #105948;
-  --buttonText: #fff;
-  --hero: #104e43;
-  --glow: #ffcb9f;
-  --light: #fff9ec;
+  --danger: #ffad97;
+  --navLine: var(--line);
+  --page: #f0f6f2;
+  --ink: #0e3531;
+  --soft: #34584f;
+  --muted: #45685f;
+  --accent: #066754;
+  --button: #0c554d;
+  --buttonText: #f5fffb;
+  --titleLight: #0e8872;
+  --surface: #ffffffd9;
+  --line: #1652472b;
+  --field: #eff6f3;
+  --wash: #0a755c0d;
+  --glass: #ffffff5e;
+  --veil: #eff6f48c;
+  --bloom: #177d5c33;
+  --shade: #144a3d1a;
+  --dot: #029d72;
+  --actionRadius: 99px;
+  --round: 28px;
 }
+
+h1 {
+  font-weight: 750;
+  letter-spacing: 0.005em;
+}
+.brand i {
+  color: #fff;
+  background: var(--accent);
+  width: 35px;
+  height: 35px;
+  border-radius: 11px;
+}
+.brand i svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 1.7;
+}
+.app {
+  --danger: #ab2e1a;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  background: white;
+}
+
 .instructions {
   display: flex;
   gap: 15px;

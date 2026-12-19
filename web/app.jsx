@@ -182,9 +182,10 @@ mount(
     list: '信箱目录',
     sub: '收件设置',
     eyebrow: 'Encrypted inbox',
-    title: '你的信，只有你能拆',
-    intro: '公开一个收信地址。写信人用公钥封好信，只有持有私钥的人能读到正文。',
-    stamp: 'SEALED  /  BOX',
+    lines: ['公开投递', '私密阅读'],
+    cta: '创建信箱',
+    duration: '00:45',
+    intro: '分享信箱链接，收取加密反馈。只有掌握私钥的人能读到正文，交易地址仍然公开。',
     create: 'register',
     status: (r) => r.total + ' 封来信',
     help: [
